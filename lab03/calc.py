@@ -10,7 +10,9 @@ def mul(a, b):
     return a * b
 
 def div(a, b):
-    return a/b
+    if b == 0:
+        return "Ошибка: деление на ноль"
+    return a / b
 
 a = float(input("Первое число: "))
 b = float(input("Второе число: "))
