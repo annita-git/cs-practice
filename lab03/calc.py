@@ -9,9 +9,12 @@ def sub(a, b):
 def mul(a, b):
     return a * b
 
+def div(a, b):
+    return a/b
 
 a = float(input("Первое число: "))
 b = float(input("Второе число: "))
 print("Сумма:", add(a, b))
 print("Разность:", sub(a, b))
 print("Произведение:", mul(a, b))
+print("Деление: ", div(a, b))
