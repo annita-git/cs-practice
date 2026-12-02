@@ -7,7 +7,7 @@ def parse_record(line: str) -> dict:
         raise ValueError(f"Ожидалось 3 поля, получено {len(parts)}")
 
     city = parts[0].strip()
-    temp_str = parts[1].strip()
+    temp_str = parts[1].strip().replace(",", ".")
     date = parts[2].strip()
 
     if not city or not date:
