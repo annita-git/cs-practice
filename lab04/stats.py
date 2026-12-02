@@ -12,7 +12,7 @@ def parse_record(line: str) -> dict:
     date = parts[2].strip()
 
     if not city or not date:
-        raise ValueError("Город и дата не могут быть пустыми")
+        raise ValueError("Город и/или дата пустымt")
 
     try:
         temp = float(temp_str)
