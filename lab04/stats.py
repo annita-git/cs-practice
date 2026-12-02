@@ -2,7 +2,6 @@ import math
 
 
 def parse_record(line: str) -> dict:
-    """Разбирает строку 'город;температура;дата' в словарь. Негодная строка — ValueError."""
     parts = line.split(";")
     if len(parts) != 3:
         raise ValueError(f"Ожидалось 3 поля, получено {len(parts)}")
@@ -22,7 +21,7 @@ def parse_record(line: str) -> dict:
     if not math.isfinite(temp):
         raise ValueError(f"Температура должна быть конечным числом: '{temp_str}'")
 
-    return {"city": city, "temp": temp, "date": date}
+    return {"city": city, "temperature": temp, "date": date}
 
 
 def read_valid(lines: list[str]) -> list[dict]:
@@ -43,7 +42,7 @@ def average_by_city(records: list[dict]) -> dict:
     counts = {}
     for rec in records:
         city = rec["city"]
-        totals[city] = totals.get(city, 0.0) + rec["temp"]
+        totals[city] = totals.get(city, 0.0) + rec["temperature"]
         counts[city] = counts.get(city, 0) + 1
 
     return {city: round(totals[city] / counts[city], 1) for city in totals}
