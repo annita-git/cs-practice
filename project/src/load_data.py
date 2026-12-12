@@ -11,3 +11,14 @@ def load_products(filepath: str | Path) -> list[dict]:
             idx = int(row["Index"])
             batch_start = ((idx - 1) // 100) * 100 + 1
             batch_label = f"{batch_start:04d}-{batch_start + 99:04d}"
+    products.append({
+                "index": idx,
+                "batch": batch_label,
+                "name": row["Name"],
+                "brand": row["Brand"],
+                "category": row["Category"],
+                "price": float(row["Price"]),
+                "stock": int(row["Stock"]),
+                "availability": row["Availability"],
+            })
+    return products
